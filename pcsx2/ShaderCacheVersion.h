@@ -22,4 +22,6 @@
 // driver that ignores the blend constant; upstream 5791d09a2b, their 114).
 // 114: the Vulkan expanded-line vertex shader reads the first vertex's own slot instead of the slot
 // before it (upstream aaf3212aa7, their 130).
-static constexpr u32 SHADER_CACHE_VERSION = 114; // 108 was upstream PR 14688; their 109 = our 111
+// 115: convert, present and FXAA take texture sizes from push constants, and tfx.glsl's anisotropic
+// filter gains DRIVER_NO_IMAGE_QUERY (upstream 67e162ec6f and 9476a371ce).
+static constexpr u32 SHADER_CACHE_VERSION = 115; // 108 was upstream PR 14688; their 109 = our 111

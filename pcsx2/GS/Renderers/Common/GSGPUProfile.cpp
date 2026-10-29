@@ -318,6 +318,7 @@ const char* GpuProfileDetector::BugToString(DriverBug value)
 		case DriverBug::BrokenPrimitiveTopologyDynamicState: return "BrokenPrimitiveTopologyDynamicState";
 		case DriverBug::BrokenGraphicsPipelineLibrary: return "BrokenGraphicsPipelineLibrary";
 		case DriverBug::BrokenBlendConstant: return "BrokenBlendConstant";
+		case DriverBug::BrokenImageQuery: return "BrokenImageQuery";
 		case DriverBug::Count:
 		default: return "Unknown";
 	}
@@ -343,6 +344,7 @@ const char* GpuProfileDetector::WorkaroundToString(DriverWorkaround value)
 		case DriverWorkaround::ForceFifoPresent: return "ForceFifoPresent";
 		case DriverWorkaround::AlignSwapchainWidthTo32: return "AlignSwapchainWidthTo32";
 		case DriverWorkaround::DisableStencilBuffer: return "DisableStencilBuffer";
+		case DriverWorkaround::PassTextureSizeInUniform: return "PassTextureSizeInUniform";
 		case DriverWorkaround::Count:
 		default: return "Unknown";
 	}

@@ -136,6 +136,8 @@ enum class DriverBug : u8
 	/// and the trigger is run history rather than anything the draw carries -- so it cannot be
 	/// probed for at start-up and there is no emission order that avoids it.
 	BrokenBlendConstant,
+	/// The shader compiler crashes on any pipeline that queries an image size (textureSize).
+	BrokenImageQuery,
 	Count,
 };
 
@@ -169,6 +171,9 @@ enum class DriverWorkaround : u8
 	/// a depth-stencil attachment rather than merely rendering it wrong; DATE falls back to
 	/// primitive-ID tracking, then Full, then Off.
 	DisableStencilBuffer,
+	/// Take texture sizes from a uniform or push constant instead of textureSize(). The utility shaders
+	/// always do; tfx.glsl's anisotropic filter only does with this bit set.
+	PassTextureSizeInUniform,
 	Count,
 };
 
