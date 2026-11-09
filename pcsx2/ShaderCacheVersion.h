@@ -20,4 +20,6 @@
 // no longer gets a VS_PROVOKING_VERTEX_LAST define (upstream 7ee071a7a4, their 129).
 // 113: the Vulkan TFX shader gains PS_AF_IN_SRC1 (fixed blend factor through the second output on a
 // driver that ignores the blend constant; upstream 5791d09a2b, their 114).
-static constexpr u32 SHADER_CACHE_VERSION = 113; // 108 was upstream PR 14688; their 109 = our 111
+// 114: the Vulkan expanded-line vertex shader reads the first vertex's own slot instead of the slot
+// before it (upstream aaf3212aa7, their 130).
+static constexpr u32 SHADER_CACHE_VERSION = 114; // 108 was upstream PR 14688; their 109 = our 111
