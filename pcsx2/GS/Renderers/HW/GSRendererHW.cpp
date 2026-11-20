@@ -56,6 +56,13 @@ void GSRendererHW::Destroy()
 	GSRenderer::Destroy();
 }
 
+void GSRendererHW::ReleaseDeviceObjects()
+{
+	PurgeTextureCache(true, true, true);
+	g_texture_cache->ReleaseKeptDeviceObjects();
+	GSRenderer::ReleaseDeviceObjects();
+}
+
 void GSRendererHW::PurgeTextureCache(bool sources, bool targets, bool hash_cache)
 {
 	// Queued draw records reach the TC; retire them before mutating it.

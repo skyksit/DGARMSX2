@@ -101,6 +101,14 @@ void GSRenderer::Destroy()
 {
 }
 
+void GSRenderer::ReleaseDeviceObjects()
+{
+	// The CLUT keeps its GPU palette textures between draws.
+	m_mem.m_clut.ReleaseGPUTextures();
+	if (m_mem_target != this)
+		m_mem_target->m_mem.m_clut.ReleaseGPUTextures();
+}
+
 void GSRenderer::UpdateRenderFixes()
 {
 }
