@@ -381,7 +381,6 @@ __ri static void IDCT_Add(const int last, s16* block, s16* dest, const int strid
 	into 1st slot is copied to the 2nd slot. Which will later be copied
 	back to the 1st slot when 128bits have been read.
 */
-static int mbaCount = 0;
 
 // While a block waits for input between a coefficient's VLC code and the bits after it, ipu_cmd.pos[5]
 // holds what the code decoded to, so a save state carries it: DCT_PENDING_ESCAPE for an escape code,
@@ -1143,7 +1142,6 @@ __ri static bool mpeg2sliceIDEC()
 					return false;
 				}
 
-				mbaCount = 0;
 				if (read)
 				{
 					IPUCoreStatus.WaitingOnIPUFrom = true;
@@ -1153,6 +1151,7 @@ __ri static bool mpeg2sliceIDEC()
 			}
 				[[fallthrough]];
 
+			// pos[3] is 0 after the six blocks. Here it adds up the macroblock_escape codes read so far.
 			case 3:
 				while (1)
 				{
@@ -1176,7 +1175,7 @@ __ri static bool mpeg2sliceIDEC()
 					else switch (UBITS(11))
 					{
 						case 8:		/* macroblock_escape */
-							mbaCount += 33;
+							ipu_cmd.pos[3] += 33;
 							[[fallthrough]];
 
 						case 15:	/* macroblock_stuffing (MPEG1 only) */
@@ -1191,14 +1190,14 @@ __ri static bool mpeg2sliceIDEC()
 				}
 
 				DUMPBITS(mba->len);
-				mbaCount += mba->mba;
 
-				if (mbaCount)
+				if (ipu_cmd.pos[3] + mba->mba)
 				{
 					decoder.dc_dct_pred[0] =
 					decoder.dc_dct_pred[1] =
 					decoder.dc_dct_pred[2] = 128 << decoder.intra_dc_precision;
 				}
+				ipu_cmd.pos[3] = 0;
 				[[fallthrough]];
 
 			case 4:
@@ -1553,7 +1552,6 @@ __fi static bool mpeg2_slice()
 			return false;
 		}
 
-		mbaCount = 0;
 		if (read)
 		{
 			IPUCoreStatus.WaitingOnIPUFrom = true;
