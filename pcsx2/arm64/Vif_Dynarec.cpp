@@ -361,7 +361,7 @@ void VifUnpackNEON_Dynarec::CompileRoutine()
 		}
 		else if (isFill)
 		{
-			xUnpack(upkNum);
+			xFill(upkNum);
 			xMovDest();
 
 			// dstIndirect += 16;
@@ -438,7 +438,8 @@ _vifT __fi void dVifUnpack(const u8* data, bool isFill)
 	VIFregisters& vifRegs = MTVU_VifXRegs;
 
 	const u8 upkType = (vif.cmd & 0x1f) | (vif.usn << 5);
-	const int doMask = isFill ? 1 : (vif.cmd & 0x10);
+	// MASK applies only with the UNPACK m bit set, fills included.
+	const int doMask = vif.cmd & 0x10;
 
 	nVifBlock block;
 
