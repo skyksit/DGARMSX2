@@ -3232,6 +3232,8 @@ void VMManager::CheckForCPUConfigChanges(const Pcsx2Config& old_config)
 	// file it works on can disagree about what a slot holds.
 	eeFprSyncSlotFormat();
 
+	vif1MtvuChanged(old_config.Cpu.Recompiler.EnableVU1 && old_config.Speedhacks.vuThread);
+
 	// The VU program cache toggle (EnableVUProgramCache) is picked up by the
 	// mVUreset that ClearCPUExecutionCaches triggers below — recording and the
 	// disk cache are re-synced there from the live config, so no explicit sync
