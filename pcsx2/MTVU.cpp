@@ -503,7 +503,8 @@ void VU_Thread::VifUnpack(vifStruct& _vif, VIFregisters& _vifRegs, const u8* dat
 	tail[0] = tail0;
 	tail[1] = tail1;
 	m_write_pos += 2;
-	m_notify_pending = true;
+	CommitWritePos();
+	KickStart();
 }
 
 void VU_Thread::WriteMicroMem(u32 vu_micro_addr, const void* data, u32 size)
@@ -558,5 +559,6 @@ void VU_Thread::WriteRowPair(u32 lane, u32 w0, u32 w1)
 	Write(lane);
 	Write(w0);
 	Write(w1);
-	m_notify_pending = true;
+	CommitWritePos();
+	KickStart();
 }
